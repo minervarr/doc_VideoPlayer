@@ -1,0 +1,421 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{SPLIT LAYOUT (read first)}\label{split-layout-read-first}
+
+\begin{quote}
+\textbf{Layout update 2026-12-26 (read first; older text below still says \texttt{core/}, \texttt{android/}, \texttt{framework/}).}
+\texttt{core/include}-\textgreater{}\texttt{include}, \texttt{core/src}-\textgreater{}\texttt{src} (no \texttt{core/} wrapper); the Android repo is no longer a submodule of
+\texttt{src\_VideoPlayer}: \texttt{src\_android\_VideoPlayer} contains \texttt{src\_VideoPlayer/} as a submodule and owns Gradle, Java, \texttt{main.cc},
+\texttt{platform/}; \texttt{framework/audio\_engine} -\textgreater{} \texttt{src\_AudioEngine}; \texttt{scripts/android/build.sh} and the PKGBUILD live in
+\texttt{test\_VideoPlayer}. See \texttt{ESTRUCTURA.tex} and \texttt{src\_VideoPlayer/ESSENCE.tex}.
+\end{quote}
+
+This project was split into three independent repositories, siblings in one folder. The body of this file
+below still uses the OLD paths of the monolith \texttt{VideoPlayer}; translate them with this table.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Old path (monolith) & New location \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{CMakeLists.txt}, \texttt{core/\{CMakeLists.txt,include,src\}}, \texttt{gui/}, \texttt{platform/}, \texttt{android/}, \texttt{packaging/}, \texttt{scripts/}, \texttt{LICENSE}, \texttt{.gitignore} & \texttt{src\_VideoPlayer/} (same relative paths) \\
+\texttt{framework/audio\_engine} (submodule \texttt{audio\_engine}) & \texttt{src\_VideoPlayer/framework/audio\_engine} (same path), now a submodule of \texttt{https://github.com/minervarr/src\_AudioEngine} \\
+\texttt{assets/fonts} (submodule \texttt{fonts}) & \texttt{src\_VideoPlayer/assets/fonts} (unchanged, data submodule) \\
+shared libraries \texttt{../Vk\_Canvas\_Lb\_LAW}, \texttt{../vulkan\_font\_engine}, \texttt{../vk\_compute} & siblings \texttt{../src\_VkCanvasLbLaw}, \texttt{../src\_VulkanFontEngine}, \texttt{../src\_VkCompute} (CMake variables \texttt{VK\_CANVAS\_DIR}, \texttt{FONT\_ENGINE\_DIR}, \texttt{VKC\_DIR} still override; \texttt{android/app/build.gradle} points to \texttt{../../../src\_VkCanvasLbLaw}) \\
+\texttt{core/tests/*.cc} (mkv\_test, clock\_test, frame\_period\_test) & \texttt{test\_VideoPlayer/tests/} \\
+\texttt{tools/mkvdump.cpp} & \texttt{test\_VideoPlayer/tools/} (\texttt{mkv\_test\_rotation.mkv}, a loose file in the monolith, is generated by \texttt{mkv\_test} itself and is no longer versioned) \\
+test block of \texttt{core/CMakeLists.txt} and \texttt{enable\_testing()} of the root & \texttt{test\_VideoPlayer/CMakeLists.txt} (builds everything and registers the 3 tests) \\
+\texttt{docs/manual/} & \texttt{doc\_VideoPlayer/manual/} \\
+\texttt{README.md}, \texttt{CLAUDE.md}, \texttt{TODO.md}, \texttt{git\_wrapper} & \texttt{doc\_VideoPlayer/} \\
+\end{longtable}
+}
+
+Build and test (desktop, core only): \texttt{cmake\ -S\ test\_VideoPlayer\ -B\ build\ -G\ Ninja\ \&\&\ cmake\ -\/-build\ build\ \&\&\ ctest\ -\/-test-dir\ build}
+(add \texttt{-DVP\_BUILD\_DESKTOP=ON} for the Wayland player; after \texttt{git\ -C\ src\_VideoPlayer\ submodule\ update\ -\/-init\ -\/-recursive}).
+The Android app builds from \texttt{src\_VideoPlayer/android} (\texttt{./gradlew\ assembleDebug}).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{CLAUDE.md}\label{claudemd}
+
+Guidance for Claude Code (claude.ai/code) working in this repository.
+
+\subsection{What this project is}\label{what-this-project-is}
+
+A native C++17 video player for Android that plays \textbf{one thing, correctly}:
+\textbf{HEVC Main10 in Matroska, HDR10 --- ST 2084 PQ transfer, BT.2020 primaries --- with
+FLAC audio}. It renders through a first-party Vulkan engine (\texttt{vk\_canvas}), decodes
+audio through a first-party audio engine (\texttt{audio\_engine}), and reaches the OS only
+through a first-party application shell (\texttt{app\_shell}). All three are git submodules
+authored by "minervarr" and developed independently --- read their own \texttt{CLAUDE.md}
+files before touching anything inside them.
+
+\textbf{There is no FFmpeg in this project.} The container is parsed here (\texttt{core/src/mkv.cpp}),
+video and FLAC are both decoded by the phone\textquotesingle s own hardware through \texttt{AMediaCodec},
+and audio is played through \texttt{audio\_engine}\textquotesingle s AAudio sink. See rule 5, and the
+deviation note under it about why FLAC is not \texttt{audio\_engine}\textquotesingle s libFLAC.
+
+Android is the only host that builds a running player today. The repo root\textquotesingle s
+\texttt{CMakeLists.txt} builds \texttt{core/} and its tests \textbf{on a desktop}, without an NDK or a
+GPU --- that is what makes a container regression reproducible in one second.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Repository layout}\label{repository-layout}
+
+\begin{verbatim}
+VideoPlayer/
+  core/                    pure C++17: Matroska, timing, state. Zero OS headers.
+    include/core/mkv.h        container vocabulary — ColourInfo is the point
+    include/core/demux.h      Demuxer: open, tracks, nextPacket, seek
+    include/core/video_frame.h  the decode↔render seam; an opaque handle
+    include/core/clock.h      audio-master presentation clock, integer µs
+    include/core/player.h     the state machine + the Sink interface
+    src/ebml.{h,cpp}          EBML primitives, src-private
+    src/mkv_parser.h          the seam between headers and clusters
+    src/mkv.cpp               Info/Tracks/Colour/Cues, read once at open
+    src/demux.cpp             Clusters, Blocks, lacing, seek
+    tests/mkv_test.cc         builds its own .mkv fixture and asserts on it
+    tests/clock_test.cc       A/V sync arithmetic, exactly
+
+  gui/src/                 the app. No OS headers; reaches the OS via Host.
+    player_view.{hh,cc}       layout, controls, transport
+    video_layer.{hh,cc}       the decoder->renderer handoff: one frame, released once
+    gui_main.cc               portable entry point (no desktop Host yet)
+
+  platform/android/        the only place AMediaCodec/AHardwareBuffer/JNI appear
+    codec/mediacodec_video.{hh,cc}   HEVC Main10 → AHardwareBuffer, implements Sink
+    codec/hdr_metadata.{hh,cc}       ColourInfo → AMediaFormat AND → the shader
+    audio/flac_output.{hh,cc}        AMediaCodec FLAC -> audio_engine's AAudioSink
+
+  android/                 the Gradle project; android/CMakeLists.txt is the NDK entry
+  framework/               vk_canvas, audio_engine, app_shell (submodules)
+  reference/               mpv + mpv-android, on disk, gitignored, never built
+\end{verbatim}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{The five rules}\label{the-five-rules}
+
+\textbf{1. \texttt{core/} includes no OS header, no Vulkan header, no Canvas header.}
+It parses, schedules, and decides. It never decodes and never draws. Its tests link
+one set of real sources each and nothing more. If \texttt{video\_core} ever needs an OS
+library on its link line, something leaked in.
+
+\textbf{2. \texttt{platform/android/} is the only place \texttt{AMediaCodec}, \texttt{AHardwareBuffer}, or JNI
+appear.} A second Host later adds a sibling directory; nothing in \texttt{core/} or
+\texttt{gui/src/player\_view.cc} changes. \texttt{core/include/core/video\_frame.h} is where this is
+most easily broken --- \texttt{handle} is a \texttt{void*} on purpose.
+
+\textbf{3. Colour comes from the container.} \texttt{mkv.cpp} reads \texttt{Colour} and stores its
+enumerations \emph{unvalidated}; nothing sniffs, guesses, or defaults. If the file does not
+say PQ \textbf{and} BT.2020, \texttt{ColourInfo::isHdr10()} is false and the SDR path draws it.
+The one default in the whole colour path is \texttt{ShaderColour::masteringPeakNits}, and it
+is a tone-mapping parameter rather than a claim about the file.
+
+\textbf{4. Engine work goes in the engine.} If the video path needs something from
+\texttt{vk\_canvas} or \texttt{audio\_engine}, it is committed \emph{there}, in that repo. Twice so far:
+\texttt{composite\_frag.slang} gained a PQ transfer, and \texttt{Renderer} gained
+\texttt{set\_external\_colour()}. This project ships \textbf{no shaders of its own} --- it nearly
+had a \texttt{video\_frag.slang}, which was the wrong shape, because in this engine the
+Y\textquotesingle CbCr matrix belongs to the sampler and not to shader code.
+
+\textbf{5. No FFmpeg.} Not as a submodule, not as a prebuilt, not "temporarily".
+
+\subsubsection{One deviation, on purpose}\label{one-deviation-on-purpose}
+
+FLAC \textbf{decodes through \texttt{AMediaCodec}}, not through \texttt{audio\_engine}\textquotesingle s vendored
+libFLAC --- which is the opposite of what a music player built on this engine does.
+\texttt{audio\_engine}\textquotesingle s decoder is \texttt{open(fd,\ offset,\ length)}: it decodes a FLAC \emph{file},
+read through libFLAC\textquotesingle s stream callbacks over a byte region. Matroska stores raw
+FLAC \emph{frames}, with STREAMINFO held separately in CodecPrivate --- there is no
+contiguous region to point an fd at, and synthesising one would mean re-muxing a
+FLAC stream in memory to hand it back to a decoder. \texttt{AMediaCodec}\textquotesingle s input model
+is exactly the container\textquotesingle s: \texttt{csd-0} is STREAMINFO, one input buffer is one frame.
+
+Audio \textbf{output} still goes through \texttt{audio\_engine}\textquotesingle s \texttt{AAudioSink}, because that
+is the half carrying what the video path actually needs. Revisit if
+\texttt{audio\_engine} ever grows a packet-fed FLAC entry point.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Where the engines already do the work}\label{where-the-engines-already-do-the-work}
+
+Do not rebuild any of this:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Need & Where it already is \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+HDR10 PQ swapchain & \texttt{vk\_canvas} \texttt{core/output\_target.hh} + \texttt{Renderer::resolve\_output\_target()} (\texttt{core/renderer.cc:958}). Construct \texttt{Renderer} with \texttt{OutputTarget::Hdr10PQ}; it enumerates, prefers \texttt{A2B10G10R10\_UNORM\_PACK32\ +\ HDR10\_ST2084}, falls back to the SDR pin, and reports through \texttt{hdrActive()}. \\
+PQ encode into the swapchain & \texttt{OutputEncode::PQ} + \texttt{shaders\_src/output\_encode.slang}, a specialization constant. The app never encodes PQ itself. \\
+PQ \emph{decode} of the frame & \texttt{composite\_frag.slang}\textquotesingle s TRANSFER\_PQ path, selected by \texttt{Renderer::set\_external\_transfer()}. \\
+Zero-copy frame import + Y\textquotesingle CbCr matrix & \texttt{Renderer::update\_camera\_frame()} and its \texttt{SamplerYcbcrConversion} path. Written for the camera; a decoded video frame is the same kind of object. Tell it the colour first with \texttt{set\_external\_colour()} --- the driver\textquotesingle s suggestion is BT.709 regardless of the truth. \\
+Android Host, entry point, safe insets, storage permission & \texttt{app\_shell}: \texttt{host.hh}, \texttt{app\_view.hh}, \texttt{os/android\_host.cc}, \texttt{os/storage\_permission.cc}. \\
+AAudio output + \texttt{pendingPlaybackMs()} & \texttt{audio\_engine} \texttt{backends/aaudio/}. The last is the audio clock: what the speaker is playing \emph{now}, not what was last written. \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Building}\label{building}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ submodule update }\AttributeTok{{-}{-}init} \AttributeTok{{-}{-}recursive}
+
+\CommentTok{\# Desktop: core/ and its tests. No NDK, no GPU.}
+\FunctionTok{cmake} \AttributeTok{{-}B}\NormalTok{ build/linux\_debug }\AttributeTok{{-}DCMAKE\_BUILD\_TYPE}\OperatorTok{=}\NormalTok{Debug }\AttributeTok{{-}G}\NormalTok{ Ninja}
+\FunctionTok{cmake} \AttributeTok{{-}{-}build}\NormalTok{ build/linux\_debug}
+\ExtensionTok{ctest} \AttributeTok{{-}{-}test{-}dir}\NormalTok{ build/linux\_debug }\AttributeTok{{-}{-}output{-}on{-}failure}
+
+\CommentTok{\# Android: the app.}
+\BuiltInTok{cd}\NormalTok{ android }\KeywordTok{\&\&} \ExtensionTok{./gradlew}\NormalTok{ assembleDebug}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{adb\ logcat\ -s\ VideoMain:V\ AndroidHost:V\ video\_player:V} is the startup trace.
+The line \texttt{resolve\_output\_target()} emits, naming the resolved format and colourspace,
+is the HDR proof --- \textbf{\texttt{fellBack\ ==\ true} is a hard failure for this project}, not a
+degraded-but-acceptable state.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Current state}\label{current-state}
+
+It plays. Verified on a Galaxy S23 Ultra (SM-S918B, Android 16, arm64-v8a) on a
+2040x1530 HEVC Main10 HDR10 file with FLAC audio, \textasciitilde227 Mbps all-intra:
+
+\begin{verbatim}
+Swapchain: target=Hdr10PQ encode=PQ fmt=64 colorspace=1000104008 hdr=1
+video: 2040x1530 HDR10 (PQ, BT.2020) rotation=0
+display rate: asked for 30.000 fps, rc=0
+\end{verbatim}
+
+\texttt{hdr=1} is the proof the HDR10 swapchain resolved rather than falling back, and
+the Y\textquotesingle CbCr model reported on import is BT.2020 from the container rather than
+the driver\textquotesingle s BT.709 suggestion.
+
+A second pass then fixed three things that were wrong outside that one path ---
+pause was a no-op on any file with audio, nothing ever signalled end of stream,
+and the frame-period estimator assumed timestamps only rise (they do not, with
+B-frames). It also asks Android for the orientation the content fits, which
+takes a 4:3 file on this panel from 35\% of the screen to 62\% without cropping
+anything. All verified on the device; the measurements are in \texttt{TODO.md}.
+
+\textbf{What is written but has never actually fired:} the audio route-change
+detection and recovery. Plug in headphones mid-playback and look for
+\texttt{audio\ device\ disconnected} / \texttt{audio\ device\ rebuilt}. Until then it is code
+that compiles rather than a feature that works --- and \texttt{TODO.md} says so.
+
+\subsubsection{Nothing here is tuned for one frame rate}\label{nothing-here-is-tuned-for-one-frame-rate}
+
+Every number that has to match the content is measured from the stream, not
+assumed, because a constant that works at 30 fps is wrong at 60 and 120:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Quantity & Where it comes from \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Feed lead & 8 FRAMES, not milliseconds --- 10 while priming. A duration is a different number of frames at every rate. \\
+Prebuffer & 6 FRAMES, half of VideoLayer\textquotesingle s queue: \textasciitilde200 ms at 30 fps, \textasciitilde50 ms at 120. \\
+Frame period, for the lead & the SMALLEST gap between ADJACENT SORTED video timestamps --- \texttt{core/frame\_period.h}. Sorted, because Matroska stores presentation timestamps in decode order and a B-frame stream delivers them out of order by design. \\
+Frame period, for everything else & the MEAN gap over the stream so far. The minimum is the wrong statistic here: a 30 fps recording contains the odd 25 ms gap, and the display was duly asked for 40 fps. \\
+Prebuffer horizon & measured from the CONTENT\textquotesingle s first timestamp while priming, not from the clock --- the clock reads 0 and this camera\textquotesingle s files start at 171 ms. \\
+Drop threshold & half the measured period. Fixed at 20 ms it is half a frame at 24 fps and two and a half frames at 120. \\
+Display refresh & \texttt{ANativeWindow\_setFrameRate(fps,\ FIXED\_SOURCE)}, resolved with \texttt{dlsym} because it is API 30 and the minimum is 28. \\
+\end{longtable}
+}
+
+Two things were tried and measured WORSE, and the measurements are in the code
+next to what replaced them: gating the feed on queue depth (28 fps / 80 ms
+jitter, because the feed holds one packet, so a full video queue stalls audio
+and audio is the clock), and dropping the OLDEST frame from a full queue (the
+oldest is the one about to come due).
+
+\subsubsection{Four things that were wrong for real}\label{four-things-that-were-wrong-for-real}
+
+\textbf{The tree stopped building the player that was verified.} The
+\texttt{vulkan\_font\_engine} submodule was pinned at a commit without this project\textquotesingle s
+shader work, which survived only as a dangling object. \texttt{renderer.cc} pushed
+\texttt{\{hlg,\ transfer,\ peakNits,\ rotQuadrant,\ uvScale\}} while the shader read
+\texttt{\{hlg,\ zoom,\ cx,\ cy,\ peak,\ texel…\}}, so \texttt{uvScale.x} arrived as \texttt{peak} and ran
+focus peaking over every frame, and the PQ decode never ran at all. Silent by
+construction: a push block is a memcpy into a struct no validation layer
+inspects, and the sizes matched. The two lines are merged, and
+\texttt{vk\_canvas/cmake/check\_composite\_pc.cmake} fails the build if they drift again.
+
+\textbf{The video was scheduled against a staircase.} \texttt{core/audio\_clock.h} and its
+tests existed and nothing used them. The device reports its position once per
+AAudio burst --- measured at exactly 50 steps a second of exactly 20000 us --- and
+33333 us frames cannot land on a 20000 us grid, so presentations alternated
+40 ms and 20 ms around a correct-looking average. Interpolated now, and the
+anchor beneath it comes from \texttt{getTimestamp} (what the DAC has PRESENTED) rather
+than \texttt{getFramesRead} (what the stream has CONSUMED, which is ahead of the sound
+by the device\textquotesingle s output latency).
+
+\textbf{Playback started before there was anything to play.} \texttt{openFile()} called
+\texttt{play()} and started audio in the same breath as opening the file, so the
+timeline advanced while the codec was still coming up --- the decoder\textquotesingle s worst
+output gap in the first second was 2.87 s, and everything decoded during it was
+already late. It primes first now.
+
+\textbf{A video with no audio was a still image}, and \textbf{rotation was the camera\textquotesingle s,
+not the file\textquotesingle s.} Both fixed earlier; \texttt{Projection\ \textgreater{}\ ProjectionPoseRoll} is read
+from the container like \texttt{Colour} already was (rule 3).
+
+\subsubsection{The render loop is paced by the display}\label{the-render-loop-is-paced-by-the-display}
+
+\texttt{PresentPolicy::Vsync} (FIFO) rather than the engine\textquotesingle s default MAILBOX. MAILBOX
+is right for the camera preview it was chosen for --- the producer is never
+blocked --- and wrong here: these frames are scheduled by a clock for particular
+instants, so there is no newer frame to prefer, and the loop was free-running at
+\textasciitilde900 fps redrawing identical content.
+
+\subsubsection{Statistics are off by default}\label{statistics-are-off-by-default}
+
+\texttt{./gradlew\ assembleDebug\ -PVP\_STATS=1} turns on one line a second: frames
+shown, average and worst gap, drops and how late they were. It ran
+unconditionally while the pipeline was being diagnosed, which is what should not
+ship. Both branches are compiled and checked.
+
+\subsubsection{Linux is parked, and the seam is real}\label{linux-is-parked-and-the-seam-is-real}
+
+\texttt{gui/} names no Android type: frames cross through
+\texttt{Renderer::update\_external\_frame(void*)}, audio through \texttt{core/audio\_output.h},
+and the shader\textquotesingle s half of the colour mapping lives in \texttt{core/shader\_colour.h}
+beside the decoder\textquotesingle s half in \texttt{platform/android/}. A Wayland binary builds and
+opens a window --- \texttt{-DVP\_BUILD\_DESKTOP=ON}, off by default so the root build stays
+a one-second \texttt{ctest}. It has no decoder, so it plays nothing. See \texttt{TODO.md}.
+
+\subsubsection{Not done}\label{not-done}
+
+\texttt{TODO.md} is the list. The headlines: the audio route-change path has never
+fired; no B-frame, 60 fps or 120 fps file has ever been played, and no file that
+states \texttt{ChromaSiting} or \texttt{MaxCLL}, so those paths have only run in their
+fallback; a real soak is still thirty seconds rather than an hour; there is no
+UI at all beyond tap-to-pause; and the \texttt{content://} launch path has never been
+exercised by a real file manager.
+
+Two things deliberately NOT done: the picture is never cropped to fill the panel
+(a 4:3 file in a 2.17:1 window would lose 38\% of the frame), and a mid-stream
+resolution change is reported rather than handled.
+
+\end{document}
