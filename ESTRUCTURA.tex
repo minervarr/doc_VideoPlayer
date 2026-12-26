@@ -2,13 +2,13 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \begin{document}
-\section*{video-player: repository structure}
-Every project has three repositories: source (code and license only), tests and documentation.
+\section*{VideoPlayer: repository structure (2026-12-26)}
+Siblings, never nested in each other:
 \begin{itemize}
-\item \texttt{src_VideoPlayer}: main source (portable code and the default Linux build);
-\item \texttt{test_VideoPlayer}: tests, examples, prototypes and demonstration applications (not products);
-\item \texttt{doc_VideoPlayer}: documentation.
-\item \texttt{src_android_VideoPlayer}: platform repository, mounted as a git submodule of \texttt{src_VideoPlayer} at \texttt{android} (same path as before, so no build path changed).
+\item \texttt{src\_VideoPlayer}: the essential code, identical on every platform: \texttt{include/core} and \texttt{src} (\texttt{video\_core}: Matroska, clock, state machine), \texttt{gui/} (shared interface; optional Wayland desktop build with \texttt{VP\_BUILD\_DESKTOP=ON}), \texttt{generated/}, \texttt{LICENSE}, \texttt{ESSENCE.tex}. Submodules: \texttt{src\_AudioEngine}, \texttt{assets/fonts}. No \texttt{core/} wrapper, no scripts, no packaging, no Android.
+\item \texttt{test\_VideoPlayer}: tests (\texttt{mkv\_test}, \texttt{clock\_test}, \texttt{frame\_period\_test}), the \texttt{mkvdump} tool, the Android build/install script (\texttt{scripts/android/build.sh}) and the Arch package of the APK installer (\texttt{packaging/arch}). Top-level build: \texttt{cmake -S test\_VideoPlayer -B build -G Ninja}.
+\item \texttt{doc\_VideoPlayer}: documentation.
+\item \texttt{src\_android\_VideoPlayer}: the Android platform repository. It CONTAINS \texttt{src\_VideoPlayer} as a submodule (\texttt{src\_VideoPlayer/}) and adds Gradle, the Java activity, \texttt{src/main.cc}, the MediaCodec/AAudio glue in \texttt{platform/} and the compiled shaders. Build: \texttt{./gradlew assembleDebug} in that repo. The inversion was done on 2026-12-26: before, \texttt{src\_VideoPlayer} had it as a submodule at \texttt{android/}.
 \end{itemize}
-To build a platform, initialise its submodule (\texttt{git submodule update --init <path>}) and build from that folder; a clone without submodules contains no code of other platforms.
+The shared libraries \texttt{src\_VkCanvasLbLaw}, \texttt{src\_VulkanFontEngine} and \texttt{src\_VkCompute} are sibling checkouts (\texttt{VK\_CANVAS\_DIR}, \texttt{FONT\_ENGINE\_DIR}, \texttt{VKC\_DIR}) until their refactor ends. No \texttt{src\_linux\_VideoPlayer}: the desktop player has no decoder, so it is not a real application yet.
 \end{document}

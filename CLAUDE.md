@@ -1,5 +1,12 @@
 # SPLIT LAYOUT (read first)
 
+> **Layout update 2026-12-26 (read first; older text below still says `core/`, `android/`, `framework/`).**
+> `core/include`->`include`, `core/src`->`src` (no `core/` wrapper); the Android repo is no longer a submodule of
+> `src_VideoPlayer`: `src_android_VideoPlayer` contains `src_VideoPlayer/` as a submodule and owns Gradle, Java, `main.cc`,
+> `platform/`; `framework/audio_engine` -> `src_AudioEngine`; `scripts/android/build.sh` and the PKGBUILD live in
+> `test_VideoPlayer`. See `ESTRUCTURA.tex` and `src_VideoPlayer/ESSENCE.tex`.
+
+
 This project was split into three independent repositories, siblings in one folder. The body of this file
 below still uses the OLD paths of the monolith `VideoPlayer`; translate them with this table.
 
