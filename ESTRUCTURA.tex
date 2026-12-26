@@ -10,5 +10,5 @@ Siblings, never nested in each other:
 \item \texttt{doc\_VideoPlayer}: documentation.
 \item \texttt{src\_android\_VideoPlayer}: the Android platform repository. It CONTAINS \texttt{src\_VideoPlayer} as a submodule (\texttt{src\_VideoPlayer/}) and adds Gradle, the Java activity, \texttt{src/main.cc}, the MediaCodec/AAudio glue in \texttt{platform/} and the compiled shaders. Build: \texttt{./gradlew assembleDebug} in that repo. The inversion was done on 2026-12-26: before, \texttt{src\_VideoPlayer} had it as a submodule at \texttt{android/}.
 \end{itemize}
-The shared libraries \texttt{src\_VkCanvasLbLaw}, \texttt{src\_VulkanFontEngine} and \texttt{src\_VkCompute} are sibling checkouts (\texttt{VK\_CANVAS\_DIR}, \texttt{FONT\_ENGINE\_DIR}, \texttt{VKC\_DIR}) until their refactor ends. No \texttt{src\_linux\_VideoPlayer}: the desktop player has no decoder, so it is not a real application yet.
+The libraries \texttt{src\_VkCanvasLbLaw} (with its own \texttt{src\_VulkanFontEngine}) and \texttt{src\_AudioEngine} are bundled submodules of \texttt{src\_VideoPlayer}; \texttt{src\_VkCompute} is not used. Platform glue lives in \texttt{src\_android\_VideoPlayer/glue/android} and \texttt{test\_VideoPlayer/glue/linux}. No \texttt{src\_linux\_VideoPlayer}: the desktop player has no decoder, so it is not a real application yet.
 \end{document}
