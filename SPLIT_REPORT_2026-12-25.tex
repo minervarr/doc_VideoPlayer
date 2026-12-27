@@ -1,0 +1,55 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[margin=1.8cm]{geometry}\usepackage{fvextra}
+\title{VideoPlayer: report of the split into src\_, doc\_ and test\_}\date{2026-12-25}
+\begin{document}\maketitle
+Historical record, in Spanish, as written that day: what was compared before and after, what passed, what was
+\textbf{not} tested and what was left to decide. Names and paths are those of that date and may have changed since.
+Lines about credentials and personal data were left out.
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+PRUEBA DE DIVISION VideoPlayer -> src_VideoPlayer / doc_VideoPlayer / test_VideoPlayer   (2026-12-25)
+
+Origen: ~/code/minervarr/VideoPlayer (solo lectura; no tocado). Sin push, sin repos en GitHub. 1 commit "initial import" por repo (git_wrapper, autor nava, sin trailers).
+
+1. LINEA BASE (copia sin build/.gradle/.git en _scratch/orig_VideoPlayer; Debug, Ninja; shared libs por -DVK_CANVAS_DIR/-DFONT_ENGINE_DIR/-DVKC_DIR a los originales)
+   a) por defecto (solo core): configure+build rc=0 (23 pasos); ctest x3: 3/3 las tres veces (sin intermitentes).
+   b) -DVP_BUILD_DESKTOP=ON (Wayland+Vulkan+slangc presentes): rc=0 (365 pasos); ctest x3: 3/3.
+   Logs: _scratch/log_VP_orig_*.txt
+2. ARBOL
+src_VideoPlayer (70 entradas, commit 8709711)
+  CMakeLists.txt .gitignore LICENSE(AGPL del original) .gitmodules
+  core/(CMakeLists, include 9, src 10) gui/(CMakeLists+5) platform/android(audio 2, codec 6, fd_stream 2) android/(gradle, wrapper jar, CMakeLists, app/build.gradle, manifest, Java, src/main.cc, generated/ui_min_text_size.gen.h, 14 shaders .spv ya versionados en el original) packaging/arch/PKGBUILD scripts/android/build.sh
+  framework/audio_engine = SUBMODULO, gitlink 7ade2e05a481da70ace16ccdb38c6b4bdab715d9 = HEAD remoto de https://github.com/minervarr/src_AudioEngine (git ls-remote; = HEAD local). Antes abe9166 de audio_engine. Mismo camino.
+  assets/fonts = SUBMODULO de datos, tal cual: https://github.com/minervarr/fonts, gitlink 0bb1f804 (= original = HEAD remoto).
+doc_VideoPlayer (13, commit 0061bf9)  CLAUDE.md (cabecera SPLIT LAYOUT) README.md TODO.md git_wrapper(binario) manual/(main.tex README.tex latexmkrc chapters/5) .gitignore
+test_VideoPlayer (7, commit 4ecd425)  CMakeLists.txt .gitignore tests/(mkv_test, clock_test, frame_period_test .cc) tools/mkvdump.cpp mkv_test_rotation.mkv
+Nada anidado entre los tres (solo los 2 submodulos reglamentarios dentro de src_).
+
+3. CTEST (Debug, desde test_VideoPlayer, builds en _scratch/b_VP_split_core y b_VP_split_desk; x3 cada uno)
+test                linea base | reparto
+mkv_test            Passed     | Passed
+clock_test          Passed     | Passed
+frame_period_test   Passed     | Passed
+Totales: 3/3 vs 3/3, en core-only (23 pasos ambos) y en desktop ON (365 vs 235 pasos; el reparto compila el binario video_player igual). mkvdump se construye en ambos.
+DIFERENCIA reportada: 365 vs 235 pasos en desktop: la linea base compilaba los ejecutables de test sin registrar de los motores originales (vk_font_core/*, dsp_null_test, ...) que los src_ del reparto ya no traen; ninguno estaba registrado en ctest.
+
+4. DOCS: latexmk -lualatex main.tex en copia privada, original y reparto: rc=0 ambos, main.pdf, 7 lineas "warning" en ambos.
+
+6. CAMBIOS vs ORIGINAL (dentro de los repos)
+ - src CMakeLists y android/CMakeLists: defaults VK_CANVAS_DIR/FONT_ENGINE_DIR/VKC_DIR -> ../src_VkCanvasLbLaw, ../src_VulkanFontEngine, ../src_VkCompute (override igual); mensaje de error actualizado; quitado enable_testing().
+ - src core/CMakeLists: bloque de tests y mkvdump quitado (pasa a test_). android/app/build.gradle: srcDirs a ../../../src_VkCanvasLbLaw/... PKGBUILD: url y ejemplo con src_VideoPlayer. .gitignore: quitada linea de salida LaTeX. .gitmodules: audio_engine -> src_AudioEngine.
+ - test CMakeLists nuevo: VP_SRC_DIR (../src_VideoPlayer, FATAL_ERROR si falta), VP_DOC_DIR (../doc_VideoPlayer, solo aviso); mismos nombres de target y de test.
+
+7. DECISIONES A CONFIRMAR / NO CLASIFICADO
+ a) git_wrapper (ELF 64K versionado en la raiz): puesto en doc_ (como ArchiveEngine). Alternativa: no versionarlo (AudioEngine no lo copio).
+ b) tools/mkvdump.cpp: a test_ (era instrumento Debug-only registrado junto a los tests). mkv_test_rotation.mkv: dato suelto en la raiz del original, a test_ (mkv_test crea el suyo por su cuenta).
+ c) Los 14 .spv de android/app/src/main/assets/shaders estan versionados en el original (generados por el CMake); se mantienen en src_ tal cual (AudioRecorder los ignora; aqui no se cambio la politica).
+ d) README.md/CLAUDE.md/TODO.md siguen en .md (no reescritos a .tex); README enlaza Vk_Canvas_Lb_LAW/audio_engine (historico).
+ e) Para probar localmente, third_party del motor (flac, libusb, mpg123, lame) se copio de src_AudioEngine local al submodulo (no versionado por este repo; el usuario hace git submodule update --init --recursive + initialize_files.py).
+ f) assets/fonts: gitlink sin checkout (no lo necesita ni la compilacion ni los tests).
+
+8. EN EL ORIGINAL Y CONSUMIDORES: original intacto. Para adoptar: renombrar/sustituir por src_VideoPlayer, submodulo audio_engine -> src_AudioEngine (hecho aqui); quien use ../Vk_Canvas_Lb_LAW etc. debe pasar a los src_* o los -D. Los src_VkCanvasLbLaw/src_VulkanFontEngine/src_VkCompute locales se usaron como hermanos y compilan el desktop.
+
+9. NO COMPROBADO: la app Android (gradle/NDK/APK, MediaCodec, HDR10) y cualquier ejecucion con GPU/pantalla (el video_player de escritorio solo se compilo y enlazo, no se ejecuto). Tampoco las rutas gradle tras el cambio a src_VkCanvasLbLaw (solo revisadas por lectura). PKGBUILD no ejecutado.
+
+\end{Verbatim}
+\end{document}
